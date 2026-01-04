@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "org.rc.memesoundsmod.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "FallSoundMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

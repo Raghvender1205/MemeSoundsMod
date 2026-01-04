@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "memesoundsmod",
+  "version": "${version}",
+  "name": "MemeSoundsMod",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/memesoundsmod/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-datagen": [
+      "org.rc.memesoundsmod.client.MemesoundsmodDataGenerator"
+    ],
+    "client": [
+      "org.rc.memesoundsmod.client.MemesoundsmodClient"
+    ],
+    "main": [
+      "org.rc.memesoundsmod.Memesoundsmod"
+    ]
+  },
+  "mixins": [
+    "memesoundsmod.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
