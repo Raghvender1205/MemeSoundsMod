@@ -7,6 +7,7 @@ public class MemesoundsmodClient implements ClientModInitializer {
 
     private float lastFallDistance = 0f;
     private boolean fallSoundPlayed = false;
+    private boolean wasOnFire = false;
 
     @Override
     public void onInitializeClient() {
@@ -20,10 +21,14 @@ public class MemesoundsmodClient implements ClientModInitializer {
             var player = client.player;
 
             // Ignore creative / flying
-            if (player.getAbilities().flying) {
+            if (player.isCreative() || player.isSpectator()) {
+                lastFallDistance = 0f;
+                fallSoundPlayed = false;
+                wasOnFire = player.isOnFire();
                 return;
             }
 
+            /// ==== Fall Sound Logic ====
             float fallDistance = (float) player.fallDistance;
             // Player is falling
             if (fallDistance > 3f && !player.isOnGround()) {
@@ -41,6 +46,16 @@ public class MemesoundsmodClient implements ClientModInitializer {
                 lastFallDistance = 0f;
                 fallSoundPlayed = false;
             }
+
+            /// ==== Fire Sound Logic ====
+            boolean isOnFire = player.isOnFire();
+            // player caught fire
+            if (isOnFire && !wasOnFire) {
+                player.playSound(ModSounds.FIRE, 1f, 1f);
+            }
+
+            // Update previous state
+            wasOnFire = isOnFire;
         });
     }
 }

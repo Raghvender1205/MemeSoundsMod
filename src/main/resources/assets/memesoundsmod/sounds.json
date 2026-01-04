@@ -1,5 +1,8 @@
 {
   "fall": {
     "sounds": ["memesoundsmod:fall"]
+  },
+  "fire": {
+    "sounds": ["memesoundsmod:aag"]
   }
 }
